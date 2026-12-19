@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lanko Store</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LANKO <span>STORE</span></h1>
+
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#cadastro">Cadastrar</a>
+        <a href="#usuarios">Usuários</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <h2>Seu estilo. Sua identidade.</h2>
+        <p>Bem-vindo à Lanko Store.</p>
+        <a href="#produtos" class="botao">Ver produtos</a>
+      </section>
+
+      <section id="produtos">
+        <h2>Nossos produtos</h2>
+        <div id="lista-produtos">
+          <p>Nenhum produto cadastrado ainda.</p>
+        </div>
+      </section>
+
+      <section id="cadastro">
+        <h2>Cadastrar produto</h2>
+
+        <form id="form-produto">
+          <input type="text" id="nome" placeholder="Nome do produto" required />
+
+          <input type="text" id="categoria" placeholder="Categoria" required />
+
+          <input
+            type="number"
+            id="preco"
+            placeholder="Preço"
+            min="0.01"
+            step="0.01"
+            required
+          />
+
+          <input
+            type="number"
+            id="estoque"
+            placeholder="Quantidade em estoque"
+            min="0"
+            step="1"
+            required
+          />
+
+          <button type="submit">Cadastrar produto</button>
+        </form>
+      </section>
+
+      <section id="usuarios">
+        <h2>Cadastrar usuário</h2>
+
+        <form id="form-usuario">
+          <input
+            type="text"
+            id="nome-usuario"
+            placeholder="Nome completo"
+            required
+          />
+
+          <input
+            type="email"
+            id="email-usuario"
+            placeholder="E-mail"
+            required
+          />
+
+          <button type="submit">Cadastrar usuário</button>
+        </form>
+
+        <div id="lista-usuarios"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Lanko Store - Projeto acadêmico</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
