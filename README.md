@@ -6,6 +6,16 @@ O projeto começou como uma aplicação Front-end e evoluiu para um MVP (Minimum
 
 O objetivo é aplicar conhecimentos de desenvolvimento Web, organização de código, manipulação do DOM, comunicação entre Front-end e Back-end, operações com banco de dados e regras de negócio.
 
+### Objetivo e problema resolvido
+
+O sistema tem como objetivo demonstrar uma solução simplificada para o gerenciamento de uma loja virtual, permitindo cadastrar usuários e produtos e consultar as informações armazenadas no banco de dados.
+
+O projeto busca demonstrar como a tecnologia pode facilitar a organização de produtos e informações de clientes em um ambiente de comércio eletrônico.
+
+### Público-alvo
+
+O sistema foi desenvolvido pensando em pequenos lojistas e administradores de lojas virtuais que necessitam de uma aplicação básica para organizar informações de usuários e produtos.
+
 ---
 
 ## 🚀 Demonstração
@@ -13,6 +23,8 @@ O objetivo é aplicar conhecimentos de desenvolvimento Web, organização de có
 🌐 **Site original:** https://l4nko.github.io/lanko-store/
 
 🌐 **MVP:** https://l4nko.github.io/lanko-store/frontend/
+
+**Repositório GitHub:** https://github.com/L4NKO/lanko-store
 
 **Observação:** a versão online do MVP apresenta a interface. Para utilizar os cadastros e consultas integrados ao banco de dados, é necessário executar o Back-end localmente.
 
@@ -76,11 +88,27 @@ As operações são realizadas por meio de rotas da API desenvolvida com Node.js
 
 ## 📏 Regras de negócio implementadas
 
-1. Não permitir o cadastro de usuários com e-mails já existentes.
-2. Não permitir o cadastro de produtos com preço igual ou inferior a zero.
-3. Não permitir estoque negativo ou com valores decimais.
-4. Não permitir o cadastro de produtos com categorias inexistentes.
-5. Os campos obrigatórios devem ser preenchidos.
+| Código | Regra de negócio |
+|---|---|
+| RN01 | Não permitir o cadastro de usuários com e-mails já existentes. |
+| RN02 | Não permitir o cadastro de produtos com preço igual ou inferior a zero. |
+| RN03 | Não permitir estoque negativo ou com valores decimais. |
+| RN04 | Não permitir o cadastro de produtos com categorias inexistentes. |
+| RN05 | Exigir o preenchimento dos campos obrigatórios para realizar os cadastros. |
+
+As validações são realizadas na interface e, conforme a regra, também no Back-end, evitando que dados inválidos sejam armazenados no banco.
+
+---
+
+## 🏗️ Arquitetura do sistema
+
+O projeto utiliza uma arquitetura dividida em três partes:
+
+- **Front-end:** responsável pela interface e interação com o usuário.
+- **Back-end:** responsável por receber as requisições, validar os dados e executar as operações.
+- **Banco de dados:** responsável por armazenar as informações de usuários, produtos e categorias.
+
+A comunicação entre o Front-end e o Back-end ocorre por meio de requisições HTTP utilizando a Fetch API. O servidor utiliza o Express para disponibilizar as rotas da API e o MySQL2 para acessar o banco de dados MySQL.
 
 ---
 
@@ -104,7 +132,10 @@ lanko-store/
 │   ├── server.js
 │   ├── package.json
 │   ├── package-lock.json
-│   └── .env
+│   └── .env (criado localmente)
+│
+├── database/
+│   └── lanko_store.sql
 │
 ├── .gitignore
 └── README.md
@@ -112,9 +143,9 @@ lanko-store/
 
 O projeto mantém a versão original da loja na raiz e a nova aplicação MVP dentro da pasta `frontend`.
 
-O Back-end fica organizado separadamente na pasta `backend`.
+O Back-end fica organizado separadamente na pasta `backend`, enquanto o script de criação do banco de dados está na pasta `database`.
 
-**Observação:** o arquivo `.env` contém configurações locais e não deve ser publicado no GitHub.
+**Observação:** o arquivo `.env` contém configurações locais e não deve ser publicado no GitHub. Ele deve ser criado pelo usuário durante a configuração do projeto.
 
 ---
 
@@ -125,20 +156,57 @@ O Back-end fica organizado separadamente na pasta `backend`.
 - Node.js e npm instalados.
 - MySQL instalado e em execução.
 - Visual Studio Code.
+- Navegador atualizado.
+- Extensão Live Server no Visual Studio Code.
 
-### 2. Configurar o banco de dados
+### 2. Baixar o projeto
 
-Crie ou importe o banco de dados `lanko_store` no MySQL, utilizando a estrutura desenvolvida nas atividades anteriores.
+Clone o repositório do GitHub:
 
-### 3. Configurar o Back-end
+```bash
+git clone https://github.com/L4NKO/lanko-store.git
+```
 
-Abra o terminal na pasta `backend` e execute:
+Entre na pasta do projeto:
+
+```bash
+cd lanko-store
+```
+
+### 3. Configurar o banco de dados
+
+O projeto utiliza o banco de dados `lanko_store`.
+
+O script SQL está localizado em:
+
+```text
+database/lanko_store.sql
+```
+
+Para configurar o banco:
+
+1. Abra o MySQL Workbench.
+2. Abra o arquivo `database/lanko_store.sql`.
+3. Execute o script em um ambiente de banco de dados novo.
+4. O script cria o banco, as nove tabelas e as três categorias iniciais.
+
+**Atenção:** o script contém comandos de exclusão e recriação das tabelas. Não deve ser executado sobre um banco existente que contenha dados que precisam ser preservados.
+
+### 4. Configurar o Back-end
+
+Abra o terminal na pasta `backend`:
+
+```bash
+cd backend
+```
+
+Instale as dependências:
 
 ```bash
 npm install
 ```
 
-Configure o arquivo `.env` com os dados de conexão do MySQL:
+Crie o arquivo `.env` dentro da pasta `backend` com os dados de conexão do MySQL:
 
 ```env
 DB_HOST=localhost
@@ -148,7 +216,9 @@ DB_NAME=lanko_store
 DB_PORT=3306
 ```
 
-### 4. Iniciar o servidor
+Substitua `sua_senha` pela senha configurada no MySQL.
+
+### 5. Iniciar o servidor
 
 Ainda na pasta `backend`, execute:
 
@@ -162,7 +232,7 @@ O servidor será iniciado em:
 http://localhost:3002
 ```
 
-### 5. Abrir o Front-end
+### 6. Abrir o Front-end
 
 Abra a pasta `frontend` no Visual Studio Code e execute o arquivo `index.html` utilizando a extensão Live Server.
 
@@ -180,6 +250,7 @@ Com o servidor e o MySQL em execução, será possível realizar cadastros e con
 - Tratamento de erros com try/catch.
 - Proteção de senhas com bcrypt.
 - Uso de variáveis de ambiente para configurações sensíveis.
+- Controle de versão utilizando Git.
 
 ---
 
