@@ -39,7 +39,12 @@
         <form id="form-produto">
           <input type="text" id="nome" placeholder="Nome do produto" required />
 
-          <input type="text" id="categoria" placeholder="Categoria" required />
+          <select id="categoria" required>
+            <option value="">Selecione uma categoria</option>
+            <option value="1">Camisetas</option>
+            <option value="2">Calças</option>
+            <option value="3">Acessórios</option>
+          </select>
 
           <input
             type="number"
@@ -78,6 +83,14 @@
             type="email"
             id="email-usuario"
             placeholder="E-mail"
+            required
+          />
+
+          <input
+            type="password"
+            id="senha-usuario"
+            placeholder="Senha"
+            minlength="6"
             required
           />
 
